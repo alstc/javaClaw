@@ -1,0 +1,29 @@
+server:
+  port: 18789
+
+spring:
+  application:
+    name: JavaClaw
+  datasource:
+    url: jdbc:sqlite:./data/example_db.sqlite
+    driver-class-name: org.sqlite.JDBC
+    username: admin
+    password: password
+  sql:
+    init:
+      mode: always
+
+javaclaws:
+  config:
+    path: src/main/resources/application.json
+
+logging:
+  level:
+    com.javaclaws: INFO
+    root: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+netty:
+  boss-threads: 1
+  worker-threads: 16

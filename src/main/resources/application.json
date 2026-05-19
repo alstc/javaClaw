@@ -1,0 +1,65 @@
+{
+  "gateway": {
+    "host": "127.0.0.1",
+    "port": 18789,
+    "webSocketEnabled": true,
+    "httpApiEnabled": true,
+    "auth": {
+      "enabled": true,
+      "token": "${JAVACLAWS_TOKEN:your-secret-token-here}"
+    }
+  },
+  "channels": {
+    "lark": {
+      "enabled": false,
+      "appId": "${LARK_APP_ID:}",
+      "appSecret": "${LARK_APP_SECRET:}",
+      "botName": "JavaClaw Bot",
+      "verificationToken": "${LARK_VERIFICATION_TOKEN:}",
+      "encryptKey": "${LARK_ENCRYPT_KEY:}",
+      "allowFrom": []
+    },
+    "telegram": {
+      "enabled": false,
+      "botToken": "${TELEGRAM_BOT_TOKEN:}",
+      "allowFrom": []
+    },
+    "discord": {
+      "enabled": false,
+      "botToken": "${DISCORD_BOT_TOKEN:}",
+      "allowFrom": []
+    },
+    "webchat": {
+      "enabled": true
+    }
+  },
+  "agents": {
+    "defaultAgent": {
+      "model": "openai/gpt-4o",
+      "systemPrompt": "You are JavaClaw, a helpful AI assistant. Always respond in a friendly and helpful manner.",
+      "tools": ["bash", "file_read", "file_write", "web_search"]
+    }
+  },
+  "memory": {
+    "provider": "sqlite",
+    "path": "~/.javaclaws/memory.db"
+  },
+  "context": {
+    "maxTokens": 6000,
+    "warningThreshold": 5000,
+    "compressThreshold": 5500,
+    "maxMessages": 1000,
+    "compressionStrategy": "default"
+  },
+  "plugins": {
+    "directories": [
+      "~/.javaclaws/plugins",
+      "./plugins"
+    ],
+    "enabled": true
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "json"
+  }
+}
