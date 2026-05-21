@@ -5,7 +5,7 @@ spring:
   application:
     name: JavaClaw
   datasource:
-    url: jdbc:sqlite:./data/example_db.sqlite
+    url: jdbc:sqlite:./javaclaws.db
     driver-class-name: org.sqlite.JDBC
     username: admin
     password: password

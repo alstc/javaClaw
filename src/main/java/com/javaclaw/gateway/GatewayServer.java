@@ -126,9 +126,11 @@ public class GatewayServer {
             serverChannelFuture = b.bind(host, port).sync();
             log.info("WebSocket网关服务器已启动 on {}:{}", host, port);
 
-            // 阻塞等待服务器通道关闭
-            // 这会一直阻塞直到服务器关闭
-            serverChannelFuture.channel().closeFuture().sync();
+            // 使用非阻塞方式等待服务器通道关闭
+            // 不再使用 sync() 阻塞主线程，否则会阻止 Spring Boot 启动
+            serverChannelFuture.channel().closeFuture().addListener(future -> {
+                log.info("WebSocket网关服务器通道已关闭");
+            });
 
         } catch (InterruptedException e) {
             // 线程被中断时，重置中断状态
