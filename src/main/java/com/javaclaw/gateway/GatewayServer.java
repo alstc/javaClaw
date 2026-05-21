@@ -136,11 +136,6 @@ public class GatewayServer {
             // 线程被中断时，重置中断状态
             Thread.currentThread().interrupt();
             log.error("网关服务器被中断", e);
-        } finally {
-            // 关闭线程组，释放资源
-            // shutdownGracefully() 会在关闭前处理完已提交的任务
-            bossGroup.shutdownGracefully();
-            workerGroup.shutdownGracefully();
         }
     }
 

@@ -1,7 +1,7 @@
 {
   "gateway": {
     "host": "127.0.0.1",
-    "port": 18789,
+    "port": 17789,
     "webSocketEnabled": true,
     "httpApiEnabled": true,
     "auth": {
